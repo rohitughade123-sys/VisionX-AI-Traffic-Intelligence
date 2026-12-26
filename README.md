@@ -2,7 +2,9 @@
 
 > End-to-end computer-vision web application for traffic analytics, multi-object vehicle & pedestrian tracking, and multi-frame Automatic Number Plate Recognition (ANPR).
 
-**Live Demo:** _[Deployment link coming soon]_
+## Live Demo
+
+**[Launch VisionX Live Demo — https://visionx-portfolio.onrender.com](https://visionx-portfolio.onrender.com)**
 
 ![VisionX Number Plate OCR Demo](docs/screenshots/anpr_ocr.png)
 
