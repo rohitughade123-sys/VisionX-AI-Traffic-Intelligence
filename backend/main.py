@@ -157,11 +157,15 @@ def _sanitize_video(v: dict) -> dict:
     return out
 
 
-def _vpath(v: dict) -> str:
+def _vpath(v: dict) -> tuple[str, bool]:
+    """Return (video_path, is_annotated_fallback). Falls back to annotated MP4 in demo-only mode."""
     p = v.get("path")
-    if not p or not Path(p).exists():
-        raise HTTPException(404, "Video file not available on disk")
-    return p
+    if p and Path(p).exists():
+        return p, False
+    ann = DATA / "annotated" / f"{v['id']}.mp4"
+    if ann.exists():
+        return str(ann), True
+    raise HTTPException(404, "Video file not available on disk")
 
 
 def _jpeg(img, maxw: int = 960) -> bytes:
@@ -419,11 +423,16 @@ def crop(vid: str, tid: int, request: Request, frame: int | None = None):
     if not r:
         raise HTTPException(404, "Track not found")
     r = r[0]
-    cap = cv2.VideoCapture(_vpath(v))
+    vp, _ = _vpath(v)
+    cap = cv2.VideoCapture(vp)
     cap.set(cv2.CAP_PROP_POS_FRAMES, r["frame"])
     ok, img = cap.read()
     cap.release()
-    cr = crop_img(img, r["x1"], r["y1"], r["x2"], r["y2"]) if ok else None
+    if not ok or img is None:
+        raise HTTPException(404, "Frame unavailable")
+    sx = img.shape[1] / max(float(v["width"]), 1.0)
+    sy = img.shape[0] / max(float(v["height"]), 1.0)
+    cr = crop_img(img, r["x1"] * sx, r["y1"] * sy, r["x2"] * sx, r["y2"] * sy)
     if cr is None:
         raise HTTPException(404, "Frame unavailable")
     return Response(cv2.imencode(".jpg", cr)[1].tobytes(), media_type="image/jpeg")
@@ -439,13 +448,16 @@ def track_frame(vid: str, tid: int, request: Request, frame: int | None = None):
     if not r:
         raise HTTPException(404, "Track not found")
     r = r[0]
-    cap = cv2.VideoCapture(_vpath(v))
+    vp, is_annotated = _vpath(v)
+    cap = cv2.VideoCapture(vp)
     cap.set(cv2.CAP_PROP_POS_FRAMES, r["frame"])
     ok, img = cap.read()
     cap.release()
-    if not ok:
+    if not ok or img is None:
         raise HTTPException(404, "Frame unavailable")
-    cv2.rectangle(img, (int(r["x1"]), int(r["y1"])), (int(r["x2"]), int(r["y2"])), (248, 189, 56), 3)
+    # Avoid drawing duplicate bounding boxes when reading from already-annotated demo MP4
+    if not is_annotated:
+        cv2.rectangle(img, (int(r["x1"]), int(r["y1"])), (int(r["x2"]), int(r["y2"])), (248, 189, 56), 3)
     return Response(_jpeg(img), media_type="image/jpeg")
 
 

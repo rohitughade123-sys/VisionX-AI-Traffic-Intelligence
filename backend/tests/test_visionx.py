@@ -130,6 +130,14 @@ def test_curated_demos_and_plate_separation():
     assert client.get("/api/videos/demojodh").json()["default_speed"] == 0.5
 
 
+def test_vpath_annotated_fallback_for_demo_only():
+    import main as m
+
+    vp, is_ann = m._vpath({"id": "demojodh", "path": ""})
+    assert is_ann is True
+    assert vp.endswith("demojodh.mp4")
+
+
 def test_demo_only_and_session_isolation(monkeypatch):
     import main as m
     from db import delete_video_completely, q
