@@ -66,15 +66,15 @@ All results below were generated directly by the real VisionX pipeline on `Pexel
 
 | Verified Plate | Region | Status | Plate Det Conf | OCR Conf | Frames | Timestamp | Notes |
 |---|---|---|---|---|---|---|---|
-| `06T3403` | TR | Confirmed | 80% | 100% | 12 | `0:06` | Yellow taxi (exact match) |
-| `06EGH179` | TR | Confirmed | 79% | 100% | 7 | `0:02` | Dark sedan (exact match) |
-| `06DUM839` | TR | Confirmed | 78% | 100% | 12 | `0:11` | Dark hatchback (exact match) |
-| `06HO1098` | TR | Confirmed | 71% | 100% | 4 | `0:01` | Blue city bus (exact match) |
-| `06BJH453` | TR | Confirmed | 73% | 100% | 9 | `0:10` | White car/van (exact match) |
-| `58AGS049` | TR | Confirmed | 74% | 100% | 9 | `0:05` | Dark car (exact match) |
-| `31AIZ486` | TR | Confirmed | 59% | 99% | 1 | `0:08` | Dark car (exact match) |
-| `06FNH257` | TR | Confirmed | 75% | 98% | 4 | `0:07` | Two-line motorcycle plate (exact match) |
-| `06FCU336` | TR | Confirmed | 71% | 89% | 4 | `0:07` | Distant car (verified match) |
+| `06*34**` | TR | Confirmed | 80% | 100% | 12 | `0:06` | Yellow taxi (exact match) |
+| `06***179` | TR | Confirmed | 79% | 100% | 7 | `0:02` | Dark sedan (exact match) |
+| `06***839` | TR | Confirmed | 78% | 100% | 12 | `0:11` | Dark hatchback (exact match) |
+| `06**1098` | TR | Confirmed | 71% | 100% | 4 | `0:01` | Blue city bus (exact match) |
+| `06***453` | TR | Confirmed | 73% | 100% | 9 | `0:10` | White car/van (exact match) |
+| `58***049` | TR | Confirmed | 74% | 100% | 9 | `0:05` | Dark car (exact match) |
+| `31***486` | TR | Confirmed | 59% | 99% | 1 | `0:08` | Dark car (exact match) |
+| `06***257` | TR | Confirmed | 75% | 98% | 4 | `0:07` | Two-line motorcycle plate (exact match) |
+| `06***336` | TR | Confirmed | 71% | 89% | 4 | `0:07` | Distant car (verified match) |
 
 ---
 
